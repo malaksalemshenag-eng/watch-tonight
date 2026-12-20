@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة المديرة - شاهد الليلة</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .admin-section {
+            margin-top: 30px;
+            padding: 20px;
+            border: 1px solid #8d42d8;
+            border-radius: 14px;
+        }
+
+        .admin-section h2,
+        .admin-section h3 {
+            color: #f4c75e;
+        }
+
+        .admin-note {
+            color: #ddd;
+            font-size: 14px;
+            line-height: 1.8;
+            margin: 10px 0 18px;
+        }
+
+        .admin-card {
+            padding: 16px;
+            margin: 14px 0;
+            border: 1px solid #8d42d8;
+            border-radius: 12px;
+            overflow-wrap: anywhere;
+        }
+
+        .admin-card img {
+            display: block;
+            width: 150px;
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            margin: 12px 0;
+        }
+
+        .admin-card button {
+            margin: 6px;
+        }
+
+        .admin-card .delete-button {
+            background: #a83250;
+        }
+
+        .admin-link-status {
+            color: #ddd;
+            line-height: 1.9;
+        }
+
+        .admin-field-note {
+            color: #bbb;
+            font-size: 13px;
+            margin: 5px 0 12px;
+        }
+
+        .admin-result {
+            margin-top: 12px;
+        }
+
+        .admin-section input,
+        .admin-section select,
+        .admin-section textarea {
+            width: 100%;
+            box-sizing: border-box;
+            margin-bottom: 12px;
+        }
+
+        .episode-card {
+            border: 1px solid #7650a3;
+            border-radius: 10px;
+            padding: 12px;
+            margin: 10px 0;
+            background: rgba(141, 66, 216, 0.08);
+        }
+
+        .episode-card p {
+            color: #ddd;
+            overflow-wrap: anywhere;
+        }
+
+        .episode-card button {
+            margin: 5px;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="contact-page">
+
+    <header class="contact-header">
+        <h1>🎬 لوحة مديرة شاهد الليلة</h1>
+        <a href="index.html" class="btn">🏠 العودة إلى الصفحة الرئيسية</a>
+        <p>تسجيل الدخول لإدارة الموقع ورسائل الزوار</p>
+    </header>
+
+    <!-- تسجيل الدخول -->
+    <section id="login-section">
+        <form class="contact-form" id="login-form">
+
+            <label for="admin-email">البريد الإلكتروني</label>
+            <input type="email" id="admin-email"
+                   placeholder="البريد الإلكتروني" required>
+
+            <label for="admin-password">كلمة المرور</label>
+            <input type="password" id="admin-password"
+                   placeholder="كلمة المرور" required>
+
+            <button type="submit" class="btn">تسجيل الدخول</button>
+            <p id="login-result"></p>
+
+        </form>
+    </section>
+
+    <!-- لوحة الإدارة -->
+    <section id="dashboard" hidden>
+
+        <h2>مرحباً بكِ في لوحة الإدارة ❤️</h2>
+
+        <button class="btn" id="load-messages">
+            عرض رسائل الزوار
+        </button>
+
+        <button class="btn" id="logout-button">
+            تسجيل الخروج
+        </button>
+
+        <p id="dashboard-result"></p>
+        <div id="messages-list"></div>
+
+        <hr>
+
+        <!-- إعدادات الموقع -->
+        <section class="admin-section">
+
+            <h2>⚙️ إعدادات الموقع</h2>
+
+            <form id="settings-form" class="contact-form">
+
+                <label for="setting-title">اسم الموقع</label>
+                <input type="text" id="setting-title" required>
+
+                <label for="setting-tagline">الشعار</label>
+                <input type="text" id="setting-tagline" required>
+
+                <label for="setting-description">وصف الصفحة الرئيسية</label>
+                <textarea id="setting-description" required></textarea>
+
+                <label for="setting-welcome">رسالة الترحيب</label>
+                <textarea id="setting-welcome" required></textarea>
+
+                <button type="submit" class="btn">
+                    💾 حفظ الإعدادات
+                </button>
+
+                <p id="settings-result"></p>
+            </form>
+
+        </section>
+
+        <hr>
+
+        <!-- إدارة الأفلام والمسلسلات -->
+        <section class="admin-section">
+
+            <h2>🎬 إدارة الأفلام والمسلسلات</h2>
+
+            <form id="movie-form" class="contact-form">
+
+                <label for="movie-title">اسم الفيلم أو المسلسل</label>
+                <input type="text" id="movie-title" required>
+
+                <label for="movie-description">القصة والوصف</label>
+                <textarea id="movie-description" required></textarea>
+
+                <label for="movie-image">رابط الصورة</label>
+                <input type="text" id="movie-image"
+                       placeholder="images/example.jpg">
+
+                <label for="movie-category">نوع المحتوى</label>
+                <select id="movie-category" required>
+                    <option value="movie">فيلم</option>
+                    <option value="series">مسلسل</option>
+                </select>
+
+                <hr>
+
+                <h3>🎞️ روابط الفيديو والمشاهدة</h3>
+
+                <p class="admin-note">
+                    يمكنكِ إضافة رابط MP4 مباشر أو رابط Embed.
+                    اتركي الخانة فارغة إذا لم يتوفر الرابط.
+                </p>
+
+                <label for="movie-trailer">🎬 رابط الإعلان التشويقي</label>
+                <input type="url" id="movie-trailer"
+                       placeholder="رابط إعلان YouTube أو Vimeo">
+
+                <label for="movie-watch">▶️ رابط مشاهدة الفيلم</label>
+                <input type="url" id="movie-watch"
+                       placeholder="رابط MP4 أو Embed للفيلم">
+
+                <p class="admin-field-note">
+                    يستخدم هذا الرابط للأفلام.
+                </p>
+
+                <label for="movie-episode">📺 رابط الحلقة (اختياري)</label>
+                <input type="url" id="movie-episode"
+                       placeholder="رابط MP4 أو Embed">
+
+                <p class="admin-field-note">
+                    هذا الحقل متاح للتوافق مع البيانات القديمة.
+                    إدارة حلقات المسلسلات أصبحت في القسم الجديد أدناه.
+                </p>
+
+                <button type="submit" class="btn">
+                    ➕ إضافة المحتوى
+                </button>
+
+                <p id="movie-result" class="admin-result"></p>
+
+            </form>
+
+            <h3>📚 المحتويات المضافة</h3>
+            <div id="movies-list"></div>
+
+        </section>
+
+        <!-- إدارة حلقات المسلسلات -->
+        <section class="admin-section">
+
+            <h2>📺 إدارة حلقات المسلسلات</h2>
+
+            <p class="admin-note">
+                اختاري المسلسل، ثم أضيفي رقم الحلقة واسمها ورابط المشاهدة.
+                كل مسلسل له قائمة حلقات مستقلة، بموسم واحد.
+            </p>
+
+            <form id="episode-form" class="contact-form">
+
+                <label for="episode-series">اختاري المسلسل</label>
+                <select id="episode-series" required>
+                    <option value="">جاري تحميل المسلسلات...</option>
+                </select>
+
+                <label for="episode-number">رقم الحلقة</label>
+                <input type="number" id="episode-number"
+                       min="1" step="1" required
+                       placeholder="مثلاً 1">
+
+                <label for="episode-title">اسم الحلقة</label>
+                <input type="text" id="episode-title"
+                       required placeholder="مثلاً بداية الحكاية">
+
+                <label for="episode-url">رابط مشاهدة الحلقة</label>
+                <input type="url" id="episode-url"
+                       required placeholder="رابط MP4 أو Embed">
+
+                <button type="submit" class="btn">
+                    ➕ إضافة الحلقة
+                </button>
+
+                <p id="episode-result" class="admin-result"></p>
+
+            </form>
+
+            <h3>📚 حلقات المسلسل</h3>
+
+            <label for="episodes-filter">اختاري مسلسل لعرض حلقاته</label>
+            <select id="episodes-filter">
+                <option value="">اختاري المسلسل</option>
+            </select>
+
+            <div id="episodes-list"></div>
+
+        </section>
+
+    </section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+
+// الاتصال بـ Supabase
+const SUPABASE_URL = "https://ksbybimqsmubazhspkxx.supabase.co";
+const SUPABASE_KEY = "sb_publishable_goon54wDTn9HVAhvc9ytEg_ceQdKclW";
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+const loginSection = document.getElementById("login-section");
+const dashboard = document.getElementById("dashboard");
+const loginResult = document.getElementById("login-result");
+const dashboardResult =
+    document.getElementById("dashboard-result") ||
+    document.getElementById("messages-result");
+
+function tr(arabic, english) {
+    const lang = localStorage.getItem("watchTonightLanguage") || "ar";
+    return lang === "en" ? english : arabic;
+}
+
+// التحقق من حساب المديرة
+async function checkAdmin() {
+
+    const { data: { user }, error: userError } =
+        await supabaseClient.auth.getUser();
+
+    if (userError || !user) return false;
+
+    const { data, error } = await supabaseClient
+        .from("admins")
+        .select("user_id")
+        .eq("user_id", user.id)
+        .maybeSingle();
+
+    if (error) {
+        dashboardResult.textContent =
+            tr("خطأ في التحقق: ", "Verification error: ") +
+            error.message;
+        console.error(error);
+        return false;
+    }
+
+    if (data) {
+
+        loginSection.hidden = true;
+        dashboard.hidden = false;
+
+        dashboardResult.textContent =
+            tr("مرحباً بكِ في لوحة الإدارة ❤️",
+               "Welcome to the admin dashboard ❤️");
+
+        await loadMovies();
+        await loadSettings();
+        await loadSeriesOptions();
+
+        return true;
+    }
+
+    return false;
+}
+
+// تسجيل الدخول
+// زر عرض رسائل الزوار
+document.getElementById("load-messages")
+.addEventListener("click", async function() {
+    await loadMessages();
+});
+document.getElementById("login-form")
+.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    loginResult.textContent =
+        tr("جاري تسجيل الدخول...", "Logging in...");
+
+    const email =
+        document.getElementById("admin-email").value.trim();
+
+    const password =
+        document.getElementById("admin-password").value;
+
+    const { error } = await supabaseClient.auth.signInWithPassword({
+        email,
+        password
+    });
+
+    if (error) {
+        loginResult.textContent =
+            tr("فشل تسجيل الدخول: ", "Login failed: ") + error.message;
+        return;
+    }
+
+    const isAdmin = await checkAdmin();
+
+    if (!isAdmin) {
+        await supabaseClient.auth.signOut();
+
+        loginResult.textContent = tr(
+            "هذا الحساب ليس لديه صلاحية المديرة.",
+            "This account does not have admin permission."
+        );
+    } else {
+        loginResult.textContent = "";
+    }
+});
+
+// عرض رسائل الزوار
+
+async function loadMessages() {
+
+    dashboardResult.textContent =
+        tr("جاري تحميل الرسائل...", "Loading messages...");
+
+    const list = document.getElementById("messages-list");
+    list.replaceChildren();
+
+    const { data, error } = await supabaseClient
+        .from("reviews")
+        .select("id, created_at, visitor_name, visitor_email, message")
+        .order("created_at", { ascending: false });
+
+    if (error) {
+        dashboardResult.textContent =
+            tr("تعذر تحميل الرسائل: ", "Unable to load messages: ") +
+            error.message;
+        return;
+    }
+
+    if (!data || !data.length) {
+        dashboardResult.textContent =
+            tr("لا توجد رسائل حالياً.", "There are no messages yet.");
+        return;
+    }
+
+    data.forEach(function(item) {
+
+        const card = document.createElement("article");
+        card.className = "admin-card";
+
+        const name = document.createElement("h3");
+        const email = document.createElement("p");
+        const message = document.createElement("p");
+        const date = document.createElement("small");
+        const deleteButton = document.createElement("button");
+
+        name.textContent = item.visitor_name || "";
+        email.textContent = item.visitor_email || "";
+        message.textContent = item.message || "";
+
+        const lang =
+            localStorage.getItem("watchTonightLanguage") || "ar";
+
+        date.textContent = new Date(item.created_at)
+            .toLocaleString(lang === "en" ? "en" : "ar");
+
+        deleteButton.textContent =
+            tr("🗑️ حذف الرسالة", "🗑️ Delete message");
+
+        deleteButton.className = "btn delete-button";
+
+        deleteButton.onclick = async function() {
+
+            if (!confirm(tr(
+                "هل أنتِ متأكدة من حذف هذه الرسالة نهائياً؟",
+                "Are you sure you want to permanently delete this message?"
+            ))) return;
+
+            deleteButton.disabled = true;
+
+            const { data: deletedRows, error } = await supabaseClient
+                .from("reviews")
+                .delete()
+                .eq("id", item.id)
+                .select("id");
+
+            if (error || !deletedRows || !deletedRows.length) {
+                alert(
+                    tr("تعذر حذف الرسالة: ", "Unable to delete message: ") +
+                    (error ? error.message : "No rows deleted")
+                );
+                deleteButton.disabled = false;
+                return;
+            }
+
+            alert(tr(
+                "تم حذف الرسالة بنجاح ❤️",
+                "Message deleted successfully ❤️"
+            ));
+
+            await loadMessages();
+        };
+
+        card.append(name, email, message, date, deleteButton);
+        list.appendChild(card);
+    });
+
+    dashboardResult.textContent =
+        tr("تم تحميل الرسائل بنجاح ❤️", "Messages loaded successfully ❤️");
+}
+
+// تسجيل الخروج
+document.getElementById("logout-button")
+.addEventListener("click", async function() {
+
+    const { error } = await supabaseClient.auth.signOut();
+
+    if (error) {
+        alert(
+            tr("تعذر تسجيل الخروج: ", "Unable to log out: ") +
+            error.message
+        );
+        return;
+    }
+
+    dashboard.hidden = true;
+    loginSection.hidden = false;
+
+    document.getElementById("login-form").reset();
+    document.getElementById("messages-list").replaceChildren();
+    document.getElementById("movies-list").replaceChildren();
+    document.getElementById("episodes-list").replaceChildren();
+
+    dashboardResult.textContent = "";
+
+    loginResult.textContent =
+        tr("تم تسجيل الخروج.", "Logged out successfully.");
+});
+
+// إضافة فيلم أو مسلسل
+document.getElementById("movie-form")
+.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const result = document.getElementById("movie-result");
+
+    result.textContent =
+        tr("جاري حفظ المحتوى...", "Saving content...");
+
+    const title =
+        document.getElementById("movie-title").value.trim();
+
+    const description =
+        document.getElementById("movie-description").value.trim();
+
+    const imageUrl =
+        document.getElementById("movie-image").value.trim();
+
+    const category =
+        document.getElementById("movie-category").value;
+
+    const trailerUrl =
+        document.getElementById("movie-trailer").value.trim();
+
+    const watchUrl =
+        document.getElementById("movie-watch").value.trim();
+
+    const episodeUrl =
+        document.getElementById("movie-episode").value.trim();
+
+    const { error } = await supabaseClient
+        .from("movies")
+        .insert([{
+            title,
+            description,
+            image_url: imageUrl,
+            category,
+            trailer_url: trailerUrl,
+            watch_url: watchUrl,
+            episode_url: episodeUrl
+        }]);
+
+    if (error) {
+        result.textContent =
+            tr("حدث خطأ أثناء الحفظ: ", "Error while saving: ") +
+            error.message;
+        console.error(error);
+        return;
+    }
+
+    result.textContent =
+        tr("تمت إضافة المحتوى بنجاح ❤️", "Content added successfully ❤️");
+
+    document.getElementById("movie-form").reset();
+
+    await loadMovies();
+    await loadSeriesOptions();
+});
+
+// تحميل الأفلام والمسلسلات
+async function loadMovies() {
+
+    const list = document.getElementById("movies-list");
+    list.replaceChildren();
+
+    const { data, error } = await supabaseClient
+        .from("movies")
+        .select("*")
+        .order("created_at", { ascending: false });
+
+    if (error) {
+        document.getElementById("movie-result").textContent =
+            tr("تعذر تحميل المحتوى: ", "Unable to load content: ") +
+            error.message;
+        console.error(error);
+        return;
+    }
+
+    if (!data || !data.length) {
+        list.textContent = tr(
+            "لا توجد أفلام أو مسلسلات مضافة حالياً.",
+            "There are no movies or series added yet."
+        );
+        return;
+    }
+
+    data.forEach(function(item) {
+
+        const card = document.createElement("article");
+        card.className = "admin-card";
+
+        const title = document.createElement("h3");
+        const description = document.createElement("p");
+        const category = document.createElement("p");
+
+        title.textContent = item.title;
+        description.textContent = item.description || "";
+
+        category.textContent = item.category === "series"
+            ? tr("📺 مسلسل", "📺 Series")
+            : tr("🎬 فيلم", "🎬 Movie");
+
+        card.append(title, description, category);
+
+        if (item.image_url) {
+            const img = document.createElement("img");
+            img.src = item.image_url;
+            img.alt = item.title;
+            card.appendChild(img);
+        }
+
+        const linksInfo = document.createElement("p");
+        linksInfo.className = "admin-link-status";
+
+        linksInfo.textContent =
+            tr("الإعلان: ", "Trailer: ") +
+            (item.trailer_url ? tr("مضاف", "Added") : tr("غير مضاف", "Not added")) +
+            " | " +
+            tr("مشاهدة الفيلم: ", "Movie: ") +
+            (item.watch_url ? tr("مضاف", "Added") : tr("غير مضاف", "Not added")) +
+            " | " +
+            tr("رابط الحلقة القديم: ", "Old episode link: ") +
+            (item.episode_url ? tr("مضاف", "Added") : tr("غير مضاف", "Not added"));
+
+        card.appendChild(linksInfo);
+
+        // التعديل
+        const editButton = document.createElement("button");
+        editButton.textContent = tr("✏️ تعديل", "✏️ Edit");
+        editButton.className = "btn";
+
+        editButton.onclick = async function() {
+
+            const newTitle = prompt(
+                tr("اسم الفيلم أو المسلسل:", "Movie or series title:"),
+                item.title
+            );
+            if (newTitle === null) return;
+
+            if (!newTitle.trim()) {
+                alert(tr("اكتبي الاسم أولاً.", "Please enter a title."));
+                return;
+            }
+
+            const newDescription = prompt(
+                tr("القصة والوصف:", "Story and description:"),
+                item.description || ""
+            );
+            if (newDescription === null) return;
+
+            const newImage = prompt(
+                tr("رابط الصورة:", "Image URL:"),
+                item.image_url || ""
+            );
+            if (newImage === null) return;
+
+            const newCategory = prompt(
+                tr(
+                    "اكتبي movie للفيلم أو series للمسلسل:",
+                    "Enter movie or series:"
+                ),
+                item.category
+            );
+            if (newCategory === null) return;
+
+            const cleanCategory = newCategory.trim().toLowerCase();
+
+            if (!["movie", "series"].includes(cleanCategory)) {
+                alert(tr(
+                    "النوع يجب أن يكون movie أو series.",
+                    "Category must be movie or series."
+                ));
+                return;
+            }
+
+            const newTrailer = prompt(
+                tr("رابط الإعلان التشويقي:", "Trailer URL:"),
+                item.trailer_url || ""
+            );
+            if (newTrailer === null) return;
+
+            const newWatch = prompt(
+                tr("رابط مشاهدة الفيلم:", "Movie watch URL:"),
+                item.watch_url || ""
+            );
+            if (newWatch === null) return;
+
+            const newEpisode = prompt(
+                tr("رابط الحلقة القديم:", "Old episode URL:"),
+                item.episode_url || ""
+            );
+            if (newEpisode === null) return;
+
+            const { error } = await supabaseClient
+                .from("movies")
+                .update({
+                    title: newTitle.trim(),
+                    description: newDescription.trim(),
+                    image_url: newImage.trim(),
+                    category: cleanCategory,
+                    trailer_url: newTrailer.trim(),
+                    watch_url: newWatch.trim(),
+                    episode_url: newEpisode.trim()
+                })
+                .eq("id", item.id);
+
+            if (error) {
+                alert(
+                    tr("تعذر التعديل: ", "Unable to update: ") +
+                    error.message
+                );
+                console.error(error);
+                return;
+            }
+
+            alert(tr(
+                "تم تعديل المحتوى بنجاح ❤️",
+                "Content updated successfully ❤️"
+            ));
+
+            await loadMovies();
+            await loadSeriesOptions();
+        };
+
+        // الحذف
+        const deleteButton = document.createElement("button");
+        deleteButton.textContent = tr("🗑️ حذف", "🗑️ Delete");
+        deleteButton.className = "btn delete-button";
+
+        deleteButton.onclick = async function() {
+
+            if (!confirm(tr(
+                "هل أنتِ متأكدة من حذف هذا المحتوى؟ حذف المسلسل سيحذف حلقاته أيضاً.",
+                "Delete this content? Deleting a series also deletes its episodes."
+            ))) return;
+
+            const { error } = await supabaseClient
+                .from("movies")
+                .delete()
+                .eq("id", item.id);
+
+            if (error) {
+                alert(
+                    tr("تعذر الحذف: ", "Unable to delete: ") +
+                    error.message
+                );
+                return;
+            }
+
+            alert(tr(
+                "تم حذف المحتوى بنجاح ❤️",
+                "Content deleted successfully ❤️"
+            ));
+
+            await loadMovies();
+            await loadSeriesOptions();
+            await loadEpisodes();
+        };
+
+        card.append(editButton, deleteButton);
+        list.appendChild(card);
+    });
+}
+
+// تحميل قائمة المسلسلات في نموذج الحلقات
+async function loadSeriesOptions() {
+
+    const addSelect = document.getElementById("episode-series");
+    const filterSelect = document.getElementById("episodes-filter");
+
+    const previousAdd = addSelect.value;
+    const previousFilter = filterSelect.value;
+
+    const { data, error } = await supabaseClient
+        .from("movies")
+        .select("id, title")
+        .eq("category", "series")
+        .order("title");
+
+    addSelect.replaceChildren();
+    filterSelect.replaceChildren();
+
+    if (error) {
+        addSelect.innerHTML =
+            '<option value="">تعذر تحميل المسلسلات</option>';
+        filterSelect.innerHTML =
+            '<option value="">تعذر تحميل المسلسلات</option>';
+
+        document.getElementById("episode-result").textContent =
+            tr("خطأ في تحميل المسلسلات: ", "Error loading series: ") +
+            error.message;
+        return;
+    }
+
+    const addDefault = document.createElement("option");
+    addDefault.value = "";
+    addDefault.textContent = tr("اختاري المسلسل", "Choose a series");
+    addSelect.appendChild(addDefault);
+
+    const filterDefault = document.createElement("option");
+    filterDefault.value = "";
+    filterDefault.textContent = tr("اختاري المسلسل", "Choose a series");
+    filterSelect.appendChild(filterDefault);
+
+    if (!data || !data.length) {
+        addDefault.textContent =
+            tr("لا توجد مسلسلات مضافة", "No series added");
+        filterDefault.textContent =
+            tr("لا توجد مسلسلات مضافة", "No series added");
+        return;
+    }
+
+    data.forEach(function(series) {
+
+        const option1 = document.createElement("option");
+        option1.value = series.id;
+        option1.textContent = series.title;
+        addSelect.appendChild(option1);
+
+        const option2 = document.createElement("option");
+        option2.value = series.id;
+        option2.textContent = series.title;
+        filterSelect.appendChild(option2);
+    });
+
+    if (data.some(item => String(item.id) === previousAdd)) {
+        addSelect.value = previousAdd;
+    }
+
+    if (data.some(item => String(item.id) === previousFilter)) {
+        filterSelect.value = previousFilter;
+    }
+}
+
+// إضافة حلقة
+document.getElementById("episode-form")
+.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const result = document.getElementById("episode-result");
+
+    const movieId =
+        document.getElementById("episode-series").value;
+
+    const number = Number(
+        document.getElementById("episode-number").value
+    );
+
+    const title =
+        document.getElementById("episode-title").value.trim();
+
+    const url =
+        document.getElementById("episode-url").value.trim();
+
+    if (!movieId) {
+        result.textContent =
+            tr("اختاري المسلسل أولاً.", "Please choose a series first.");
+        return;
+    }
+
+    if (!Number.isInteger(number) || number < 1) {
+        result.textContent =
+            tr("رقم الحلقة يجب أن يكون 1 أو أكثر.", "Episode number must be at least 1.");
+        return;
+    }
+
+    result.textContent =
+        tr("جاري إضافة الحلقة...", "Adding episode...");
+
+    const { error } = await supabaseClient
+        .from("episodes")
+        .insert([{
+            movie_id: Number(movieId),
+            episode_number: number,
+            episode_title: title,
+            episode_url: url
+        }]);
+
+    if (error) {
+        if (error.code === "23505") {
+            result.textContent = tr(
+                "هذا الرقم مستخدم بالفعل في هذا المسلسل. اختاري رقماً آخر.",
+                "This episode number already exists in this series."
+            );
+        } else {
+            result.textContent =
+                tr("تعذر إضافة الحلقة: ", "Unable to add episode: ") +
+                error.message;
+        }
+
+        console.error(error);
+        return;
+    }
+
+    result.textContent =
+        tr("تمت إضافة الحلقة بنجاح ❤️", "Episode added successfully ❤️");
+
+    document.getElementById("episode-number").value = "";
+    document.getElementById("episode-title").value = "";
+    document.getElementById("episode-url").value = "";
+
+    document.getElementById("episodes-filter").value = movieId;
+
+    await loadEpisodes();
+});
+
+// تغيير المسلسل المعروض
+document.getElementById("episodes-filter")
+.addEventListener("change", loadEpisodes);
+
+// تحميل الحلقات
+async function loadEpisodes() {
+
+    const list = document.getElementById("episodes-list");
+    const movieId = document.getElementById("episodes-filter").value;
+
+    list.replaceChildren();
+
+    if (!movieId) {
+        list.textContent =
+            tr("اختاري مسلسلاً لعرض حلقاته.", "Choose a series to view its episodes.");
+        return;
+    }
+
+    const { data, error } = await supabaseClient
+        .from("episodes")
+        .select("*")
+        .eq("movie_id", Number(movieId))
+        .order("episode_number", { ascending: true });
+
+    if (error) {
+        list.textContent =
+            tr("تعذر تحميل الحلقات: ", "Unable to load episodes: ") +
+            error.message;
+        console.error(error);
+        return;
+    }
+
+    if (!data || !data.length) {
+        list.textContent =
+            tr("لا توجد حلقات لهذا المسلسل بعد.", "No episodes for this series yet.");
+        return;
+    }
+
+    data.forEach(function(item) {
+
+        const card = document.createElement("article");
+        card.className = "episode-card";
+
+        const heading = document.createElement("h3");
+        heading.textContent =
+            tr("الحلقة ", "Episode ") +
+            item.episode_number +
+            " - " + item.episode_title;
+
+        const urlText = document.createElement("p");
+        urlText.textContent =
+            tr("رابط الحلقة: ", "Episode URL: ") + item.episode_url;
+
+        // تعديل الحلقة
+        const editButton = document.createElement("button");
+        editButton.className = "btn";
+        editButton.textContent = tr("✏️ تعديل", "✏️ Edit");
+
+        editButton.onclick = async function() {
+
+            const newNumber = prompt(
+                tr("رقم الحلقة:", "Episode number:"),
+                item.episode_number
+            );
+
+            if (newNumber === null) return;
+
+            const cleanNumber = Number(newNumber);
+
+            if (!Number.isInteger(cleanNumber) || cleanNumber < 1) {
+                alert(tr("رقم الحلقة غير صحيح.", "Invalid episode number."));
+                return;
+            }
+
+            const newTitle = prompt(
+                tr("اسم الحلقة:", "Episode title:"),
+                item.episode_title
+            );
+
+            if (newTitle === null) return;
+
+            if (!newTitle.trim()) {
+                alert(tr("اسم الحلقة مطلوب.", "Episode title is required."));
+                return;
+            }
+
+            const newUrl = prompt(
+                tr("رابط مشاهدة الحلقة:", "Episode watch URL:"),
+                item.episode_url
+            );
+
+            if (newUrl === null) return;
+
+            if (!newUrl.trim()) {
+                alert(tr("رابط الحلقة مطلوب.", "Episode URL is required."));
+                return;
+            }
+
+            const { error } = await supabaseClient
+                .from("episodes")
+                .update({
+                    episode_number: cleanNumber,
+                    episode_title: newTitle.trim(),
+                    episode_url: newUrl.trim()
+                })
+                .eq("id", item.id);
+
+            if (error) {
+                alert(
+                    tr("تعذر تعديل الحلقة: ", "Unable to update episode: ") +
+                    error.message
+                );
+                return;
+            }
+
+            alert(tr("تم تعديل الحلقة بنجاح ❤️", "Episode updated successfully ❤️"));
+            await loadEpisodes();
+        };
+
+        // حذف الحلقة
+        const deleteButton = document.createElement("button");
+        deleteButton.className = "btn delete-button";
+        deleteButton.textContent = tr("🗑️ حذف", "🗑️ Delete");
+
+        deleteButton.onclick = async function() {
+
+            if (!confirm(tr(
+                "هل أنتِ متأكدة من حذف هذه الحلقة؟",
+                "Are you sure you want to delete this episode?"
+            ))) return;
+
+            const { error } = await supabaseClient
+                .from("episodes")
+                .delete()
+                .eq("id", item.id);
+
+            if (error) {
+                alert(
+                    tr("تعذر حذف الحلقة: ", "Unable to delete episode: ") +
+                    error.message
+                );
+                return;
+            }
+
+            alert(tr("تم حذف الحلقة بنجاح.", "Episode deleted successfully."));
+            await loadEpisodes();
+        };
+
+        card.append(heading, urlText, editButton, deleteButton);
+        list.appendChild(card);
+    });
+}
+
+// تحميل إعدادات الموقع
+async function loadSettings() {
+
+    const result = document.getElementById("settings-result");
+
+    result.textContent =
+        tr("جاري تحميل الإعدادات...", "Loading settings...");
+
+    const { data, error } = await supabaseClient
+        .from("site_settings")
+        .select("setting_key, setting_value");
+
+    if (error) {
+        result.textContent =
+            tr("تعذر تحميل الإعدادات: ", "Unable to load settings: ") +
+            error.message;
+        console.error(error);
+        return;
+    }
+
+    const settings = {};
+
+    data.forEach(function(item) {
+        settings[item.setting_key] = item.setting_value;
+    });
+
+    document.getElementById("setting-title").value =
+        settings.site_title || "";
+
+    document.getElementById("setting-tagline").value =
+        settings.site_tagline || "";
+
+    document.getElementById("setting-description").value =
+        settings.home_description || "";
+
+    document.getElementById("setting-welcome").value =
+        settings.welcome_text || "";
+
+    result.textContent =
+        tr("تم تحميل الإعدادات بنجاح ❤️", "Settings loaded successfully ❤️");
+}
+
+// حفظ إعدادات الموقع
+document.getElementById("settings-form")
+.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const result = document.getElementById("settings-result");
+
+    result.textContent = tr(
+        "جاري حفظ الإعدادات...",
+        "Saving settings..."
+    );
+
+    const settings = [
+        {
+            setting_key: "site_title",
+            setting_value: document.getElementById("setting-title").value.trim()
+        },
+        {
+            setting_key: "site_tagline",
+            setting_value: document.getElementById("setting-tagline").value.trim()
+        },
+        {
+            setting_key: "home_description",
+            setting_value: document.getElementById("setting-description").value.trim()
+        },
+        {
+            setting_key: "welcome_text",
+            setting_value: document.getElementById("setting-welcome").value.trim()
+        }
+    ];
+
+    const { error } = await supabaseClient
+        .from("site_settings")
+        .upsert(settings, { onConflict: "setting_key" });
+
+    if (error) {
+        result.textContent =
+            tr("تعذر حفظ الإعدادات: ", "Unable to save settings: ") +
+            error.message;
+
+        console.error(error);
+        return;
+    }
+
+    result.textContent = tr(
+        "تم حفظ إعدادات الموقع بنجاح ❤️",
+        "Website settings saved successfully ❤️"
+    );
+
+});
+
+// التحقق عند فتح الصفحة مع إظهار أي خطأ
+checkAdmin().catch(function(error) {
+    console.error("Admin initialization error:", error);
+    loginResult.textContent =
+        "حدث خطأ أثناء فتح لوحة الإدارة: " + error.message;
+});
+</script>
+</body>
+</html>
