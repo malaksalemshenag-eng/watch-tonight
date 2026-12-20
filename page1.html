@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختاري مزاجك - شاهد الليلة</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="site-header">
+    <h2>🎬 شاهد الليلة</h2>
+
+    <nav>
+        <a href="index.html">الرئيسية</a>
+        <a href="page1.html">اختاري مزاجك</a>
+        <a href="page2.html">الأفلام</a>
+        <a href="contact.html">تواصل معنا</a>
+    </nav>
+</header>
+
+    <main class="quiz-page">
+
+        <div class="quiz-header">
+            <h1>🎬 اختاري أجواء سهرتك</h1>
+            <p>سهرتك علينا... اختاري مزاجك ودعينا نختار لكِ الفيلم المناسب.</p>
+        </div>
+
+        <div class="quiz">
+            <button onclick="recommend('action')">🔥 أكشن ومغامرة</button>
+            <button onclick="recommend('comedy')">😂 كوميديا وضحك</button>
+            <button onclick="recommend('horror')">👻 رعب وإثارة</button>
+            <button onclick="recommend('drama')">❤️ دراما ورومانسية</button>
+            <button onclick="recommend('mystery')">🔍 غموض وتشويق</button>
+            <button onclick="recommend('relax')">🌙 هدوء واسترخاء</button>
+        </div>
+
+        <div id="result"></div>
+
+        <div class="page-navigation">
+
+    <a href="index.html" class="btn">❮ السابق</a>
+
+    <a href="page2.html" class="btn">التالي ❯</a>
+
+</div>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

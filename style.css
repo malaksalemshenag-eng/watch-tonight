@@ -1,0 +1,427 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #08060d;
+    color: white;
+    font-family: 'Cairo', sans-serif;
+    direction: rtl;
+}
+
+.site-header {
+    background: #10091a;
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #8d42d8;
+}
+
+.site-header h2 {
+    color: #f4c75e;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 10px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #f4c75e;
+}
+
+.hero {
+    position: relative;
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.hero img {
+    width: 100%;
+    max-height: 450px;
+    object-fit: contain;
+    border-radius: 15px;
+    box-shadow: 0 0 25px #8d42d8;
+}
+
+.hero-content {
+    padding: 30px;
+}
+
+.hero-content h1 {
+    color: #f4c75e;
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.hero-content p {
+    color: #ddd;
+    margin-bottom: 25px;
+}
+
+.btn {
+    display: inline-block;
+    background: linear-gradient(45deg, #8d42d8, #f4c75e);
+    color: white;
+    padding: 12px 30px;
+    border-radius: 30px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 20px #8d42d8;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #10091a;
+    color: #f4c75e;
+    margin-top: 40px;
+}
+
+/* تنسيق خاص بصفحة اختبار شاهد الليلة فقط */
+
+.quiz-page {
+    width: 100%;
+    max-width: 1100px;
+    min-height: 85vh;
+    margin: 0 auto;
+    padding: 55px 25px;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.quiz-header {
+    text-align: center;
+    margin: 0 auto 45px;
+}
+
+.quiz-header h1 {
+    color: #f4c75e;
+    font-size: 42px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.quiz-header p {
+    color: #ffffff;
+    font-size: 23px;
+    line-height: 1.8;
+    text-align: center;
+}
+
+.quiz-page .quiz {
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto 40px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.quiz-page .quiz button {
+    width: 100%;
+    min-height: 85px;
+    padding: 20px;
+    background: linear-gradient(135deg, #29133d, #542080);
+    color: #ffffff;
+    border: 1px solid #bd8bdf;
+    border-radius: 16px;
+    font-size: 23px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.quiz-page .quiz button:hover {
+    background: linear-gradient(135deg, #542080, #8d42d8);
+    border-color: #f4c75e;
+    box-shadow: 0 0 22px #8d42d8;
+    transform: translateY(-5px);
+}
+
+.quiz-page #result {
+    width: 90%;
+    max-width: 700px;
+    margin: 30px auto;
+    padding: 25px;
+    box-sizing: border-box;
+    text-align: center;
+    color: white;
+    font-size: 21px;
+    line-height: 1.9;
+}
+
+.quiz-page #result h2 {
+    color: #f4c75e;
+    font-size: 32px;
+}
+
+.quiz-page #result h3 {
+    color: #d9a8f5;
+    font-size: 27px;
+}
+
+.quiz-back {
+    margin-top: 20px;
+    font-size: 19px;
+}
+
+@media (max-width: 600px) {
+    .quiz-page {
+        padding: 35px 15px;
+    }
+
+    .quiz-header h1 {
+        font-size: 30px;
+    }
+
+    .quiz-header p {
+        font-size: 19px;
+    }
+
+    .quiz-page .quiz {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .quiz-page .quiz button {
+        font-size: 20px;
+    }
+}
+/* ملصق الفيلم داخل بطاقة النتيجة */
+.quiz-page .result-poster {
+    display: block;
+    width: 240px;
+    max-width: 85%;
+    height: 340px;
+    object-fit: cover;
+    margin: 25px auto;
+    border: 3px solid #f4c75e;
+    border-radius: 16px;
+    box-shadow: 0 0 25px rgba(141, 66, 216, 0.7);
+    transition: 0.3s;
+}
+
+.quiz-page .result-poster:hover {
+    transform: scale(1.04);
+    box-shadow: 0 0 30px #8d42d8;
+}
+
+/* تنسيق صفحة اكتشاف الأفلام */
+
+.browse-page {
+    max-width: 1150px;
+    margin: auto;
+    padding: 45px 20px;
+    text-align: center;
+}
+
+.browse-header h1 {
+    color: #f4c75e;
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.browse-header p {
+    color: #ddd;
+    font-size: 21px;
+    margin-bottom: 35px;
+}
+
+.browse-categories {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 40px;
+}
+
+.browse-categories button {
+    background: #29133d;
+    color: white;
+    border: 1px solid #bd8bdf;
+    padding: 13px 30px;
+    border-radius: 25px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.browse-categories button:hover {
+    background: #8d42d8;
+    color: #fff;
+    border-color: #f4c75e;
+}
+
+.movie-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.movie-card {
+    background: #180e22;
+    border: 1px solid #542080;
+    border-radius: 18px;
+    padding: 15px;
+    transition: 0.3s;
+}
+
+.movie-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 0 20px #8d42d8;
+}
+
+.movie-card img {
+    width: 100%;
+    height: 300px;
+    object-fit: contain;
+    background: #10091a;
+    border-radius: 12px;
+    display: block;
+}
+
+.movie-card h2 {
+    color: #f4c75e;
+    font-size: 23px;
+}
+
+.movie-card p {
+    color: #ddd;
+    font-size: 17px;
+}
+
+@media (max-width: 700px) {
+    .movie-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 450px) {
+    .movie-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* تنسيق صفحة التواصل */
+
+.contact-page {
+    max-width: 750px;
+    min-height: 80vh;
+    margin: auto;
+    padding: 50px 20px;
+    text-align: center;
+}
+
+.contact-header h1 {
+    color: #f4c75e;
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.contact-header p {
+    color: white;
+    font-size: 20px;
+    margin-bottom: 35px;
+}
+
+.contact-form {
+    background: #180e22;
+    border: 1px solid #8d42d8;
+    border-radius: 18px;
+    padding: 30px;
+    margin-bottom: 30px;
+    text-align: right;
+}
+
+.contact-form label {
+    display: block;
+    color: #f4c75e;
+    font-size: 18px;
+    margin: 18px 0 10px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 14px;
+    box-sizing: border-box;
+    background: #10091a;
+    color: white;
+    border: 1px solid #542080;
+    border-radius: 10px;
+    font-size: 16px;
+    font-family: inherit;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: #f4c75e;
+    box-shadow: 0 0 10px #8d42d8;
+}
+
+.contact-form textarea {
+    resize: vertical;
+}
+
+.contact-form button {
+    display: block;
+    margin: 25px auto 0;
+    cursor: pointer;
+}
+
+#form-result {
+    color: #f4c75e;
+    font-size: 18px;
+    text-align: center;
+    margin-top: 20px;
+}
+
+@media (max-width: 600px) {
+    .contact-header h1 {
+        font-size: 29px;
+    }
+
+    .contact-form {
+        padding: 20px;
+    }
+}
+/* تنسيق أزرار السابق والتالي */
+.page-navigation {
+    flex-direction: row-reverse;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin: 35px auto;
+}
+
+.page-navigation .btn {
+    min-width: 130px;
+    text-align: center;
+}
+
+@media (max-width: 450px) {
+    .page-navigation {
+        gap: 12px;
+    }
+
+    .page-navigation .btn {
+        min-width: 110px;
+        padding: 10px 18px;
+    }
+}
