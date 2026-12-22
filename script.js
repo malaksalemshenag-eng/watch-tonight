@@ -62,3 +62,4 @@ function recommend(mood) {
         </a>
     `;
 }
+

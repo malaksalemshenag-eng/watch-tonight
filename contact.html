@@ -1,75 +1,279 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>تواصلي معنا - شاهد الليلة</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <header class="site-header">
+<header class="site-header">
+
     <h2>🎬 شاهد الليلة</h2>
 
     <nav>
-        <a href="index.html">الرئيسية</a>
-        <a href="page1.html">اختاري مزاجك</a>
-        <a href="page2.html">الأفلام</a>
-        <a href="contact.html">تواصل معنا</a>
+        <a href="index.html" id="nav-home">الرئيسية</a>
+        <a href="page1.html" id="nav-mood">اختاري مزاجك</a>
+        <a href="page2.html" id="nav-movies">الأفلام</a>
+        <a href="contact.html" id="nav-contact">تواصل معنا</a>
     </nav>
+
 </header>
 
-    <main class="contact-page">
+<main class="contact-page">
 
-        <header class="contact-header">
-            <h1>💌 تواصلي معنا</h1>
-            <p>رأيك يهمنا، شاركينا اقتراحاتك وآراءك.</p>
-        </header>
+    <header class="contact-header">
 
-        <form class="contact-form" onsubmit="sendMessage(event)">
+        <h1 id="contact-title">💌 تواصلي معنا</h1>
 
-            <label for="name">الاسم</label>
-            <input type="text" id="name"
-                   placeholder="اكتبي اسمك" required>
+        <p id="contact-intro">
+            رأيك يهمنا، شاركينا اقتراحاتك وآراءك.
+        </p>
 
-            <label for="email">البريد الإلكتروني</label>
-            <input type="email" id="email"
-                   placeholder="example@gmail.com" required>
+    </header>
 
-            <label for="message">رسالتك</label>
-            <textarea id="message"
-                      placeholder="اكتبي رسالتك هنا..."
-                      rows="6" required></textarea>
+    <form class="contact-form" id="contact-form">
 
-            <button type="submit" class="btn">
-                إرسال الرسالة
-            </button>
+        <label for="name" id="name-label">الاسم</label>
 
-            <p id="form-result"></p>
+        <input
+            type="text"
+            id="name"
+            placeholder="اكتبي اسمك"
+            required
+        >
 
-        </form>
+        <label for="email" id="email-label">
+            البريد الإلكتروني
+        </label>
 
-        <div class="page-navigation">
+        <input
+            type="email"
+            id="email"
+            placeholder="example@gmail.com"
+            required
+        >
 
-    <a href="page2.html" class="btn">❮ السابق</a>
+        <label for="message" id="message-label">
+            رسالتك
+        </label>
 
-    <a href="index.html" class="btn">الرئيسية ❯</a>
+        <textarea
+            id="message"
+            placeholder="اكتبي رسالتك هنا..."
+            rows="6"
+            required
+        ></textarea>
 
-</div>
+        <button type="submit" class="btn" id="send-button">
+            إرسال الرسالة
+        </button>
 
-    </main>
+        <p id="form-result"></p>
 
-    <script>
-        function sendMessage(event) {
-            event.preventDefault();
+    </form>
 
-            document.getElementById("form-result").textContent =
-                "شكراً لكِ! تم إدخال رسالتك بنجاح.";
+    <div class="page-navigation">
 
-            document.querySelector(".contact-form").reset();
+        <a href="page2.html" class="btn" id="previous-button">
+            ❮ السابق
+        </a>
+
+        <a href="index.html" class="btn" id="home-button">
+            الرئيسية ❯
+        </a>
+
+    </div>
+
+</main>
+
+<!-- Supabase -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+
+// الاتصال بقاعدة البيانات
+const SUPABASE_URL =
+    "https://ksbybimqsmubazhspkxx.supabase.co";
+
+const SUPABASE_KEY =
+    "sb_publishable_goon54wDTn9HVAhvc9ytEg_ceQdKclW";
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+
+// تحديد اللغة المختارة
+function getContactLanguage() {
+
+    return localStorage.getItem("watchTonightLanguage") || "ar";
+
+}
+
+
+// ترجمة صفحة التواصل
+function translateContactPage() {
+
+    const isEnglish = getContactLanguage() === "en";
+
+    document.documentElement.lang = isEnglish ? "en" : "ar";
+    document.documentElement.dir = isEnglish ? "ltr" : "rtl";
+
+    document.getElementById("nav-home").textContent =
+        isEnglish ? "Home" : "الرئيسية";
+
+    document.getElementById("nav-mood").textContent =
+        isEnglish ? "Choose Your Mood" : "اختاري مزاجك";
+
+    document.getElementById("nav-movies").textContent =
+        isEnglish ? "Movies" : "الأفلام";
+
+    document.getElementById("nav-contact").textContent =
+        isEnglish ? "Contact Us" : "تواصل معنا";
+
+    document.getElementById("contact-title").textContent =
+        isEnglish ? "💌 Contact Us" : "💌 تواصلي معنا";
+
+    document.getElementById("contact-intro").textContent =
+        isEnglish
+        ? "Your opinion matters! Share your suggestions and feedback."
+        : "رأيك يهمنا، شاركينا اقتراحاتك وآراءك.";
+
+    document.getElementById("name-label").textContent =
+        isEnglish ? "Name" : "الاسم";
+
+    document.getElementById("name").placeholder =
+        isEnglish ? "Enter your name" : "اكتبي اسمك";
+
+    document.getElementById("email-label").textContent =
+        isEnglish ? "Email Address" : "البريد الإلكتروني";
+
+    document.getElementById("message-label").textContent =
+        isEnglish ? "Your Message" : "رسالتك";
+
+    document.getElementById("message").placeholder =
+        isEnglish ? "Write your message here..." : "اكتبي رسالتك هنا...";
+
+    document.getElementById("send-button").textContent =
+        isEnglish ? "Send Message" : "إرسال الرسالة";
+
+    document.getElementById("previous-button").textContent =
+        isEnglish ? "❮ Previous" : "❮ السابق";
+
+    document.getElementById("home-button").textContent =
+        isEnglish ? "Home ❯" : "الرئيسية ❯";
+
+}
+
+
+// تشغيل الترجمة عند فتح الصفحة
+translateContactPage();
+
+
+// إرسال رسالة الزائر
+document.getElementById("contact-form")
+.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const isEnglish = getContactLanguage() === "en";
+
+    const name =
+        document.getElementById("name").value.trim();
+
+    const email =
+        document.getElementById("email").value.trim();
+
+    const message =
+        document.getElementById("message").value.trim();
+
+    const result =
+        document.getElementById("form-result");
+
+    const button =
+        document.getElementById("send-button");
+
+    if (!name || !email || !message) {
+
+        result.textContent = isEnglish
+            ? "Please complete all fields."
+            : "يرجى تعبئة جميع الحقول.";
+
+        return;
+    }
+
+    button.disabled = true;
+
+    button.textContent = isEnglish
+        ? "Sending..."
+        : "جاري الإرسال...";
+
+    result.textContent = isEnglish
+        ? "Sending your message..."
+        : "جاري إرسال رسالتك...";
+
+    try {
+
+        const { error } = await supabaseClient
+            .from("reviews")
+            .insert([{
+                visitor_name: name,
+                visitor_email: email,
+                message: message
+            }]);
+
+        if (error) {
+
+            console.error("Supabase error:", error);
+
+            result.textContent = (
+                isEnglish
+                ? "Unable to send: "
+                : "تعذر إرسال الرسالة: "
+            ) + error.message;
+
+        } else {
+
+            result.textContent = isEnglish
+                ? "Thank you! Your message was saved successfully ❤️"
+                : "شكراً لكِ! تم حفظ رسالتك بنجاح ❤️";
+
+            document.getElementById("contact-form").reset();
+
         }
-    </script>
+
+    } catch (error) {
+
+        console.error("Connection error:", error);
+
+        result.textContent = isEnglish
+            ? "Connection error. Please try again."
+            : "حدث خطأ في الاتصال. حاولي مرة أخرى.";
+
+    } finally {
+
+        button.disabled = false;
+
+        button.textContent =
+            getContactLanguage() === "en"
+            ? "Send Message"
+            : "إرسال الرسالة";
+
+    }
+
+});
+
+</script>
+
+<!-- ملف الترجمة العام للموقع -->
+<script src="language.js"></script>
 
 </body>
 </html>

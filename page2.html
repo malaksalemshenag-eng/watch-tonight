@@ -2,6 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>اكتشفي الأفلام - شاهد الليلة</title>
     <link rel="stylesheet" href="style.css">
@@ -9,15 +10,15 @@
 <body>
 
     <header class="site-header">
-    <h2>🎬 شاهد الليلة</h2>
+        <h2>🎬 شاهد الليلة</h2>
 
-    <nav>
-        <a href="index.html">الرئيسية</a>
-        <a href="page1.html">اختاري مزاجك</a>
-        <a href="page2.html">الأفلام</a>
-        <a href="contact.html">تواصل معنا</a>
-    </nav>
-</header>
+        <nav>
+            <a href="index.html">الرئيسية</a>
+            <a href="page1.html">اختاري مزاجك</a>
+            <a href="page2.html">الأفلام</a>
+            <a href="contact.html">تواصل معنا</a>
+        </nav>
+    </header>
 
     <main class="browse-page">
 
@@ -33,77 +34,19 @@
         </div>
 
         <div class="movie-grid" id="movieGrid">
-
-            <article class="movie-card" data-type="movie">
-                <img src="images/extraction.jpg" alt="Extraction">
-                <h2>Extraction</h2>
-                <p>أكشن ومغامرة</p>
-            </article>
-
-            <article class="movie-card" data-type="movie">
-                <img src="images/home-alone.jpg" alt="Home Alone">
-                <h2>Home Alone</h2>
-                <p>كوميديا</p>
-            </article>
-
-            <article class="movie-card" data-type="movie">
-                <img src="images/conjuring.jpg" alt="The Conjuring">
-                <h2>The Conjuring</h2>
-                <p>رعب وإثارة</p>
-            </article>
-
-            <article class="movie-card" data-type="movie">
-                <img src="images/notebook.jpg" alt="The Notebook">
-                <h2>The Notebook</h2>
-                <p>دراما ورومانسية</p>
-            </article>
-
-            <article class="movie-card" data-type="movie">
-                <img src="images/knives-out.jpg" alt="Knives Out">
-                <h2>Knives Out</h2>
-                <p>غموض وتشويق</p>
-            </article>
-
-            <article class="movie-card" data-type="movie">
-                <img src="images/intern.jpg" alt="The Intern">
-                <h2>The Intern</h2>
-                <p>كوميديا ودراما</p>
-            </article>
-<article class="movie-card" data-type="series">
-    <img src="images/wednesday.jpg" alt="Wednesday">
-    <h2>Wednesday</h2>
-    <p>غموض وفانتازيا</p>
-</article>
-
-<article class="movie-card" data-type="series">
-    <img src="images/stranger-things.jpg" alt="Stranger Things">
-    <h2>Stranger Things</h2>
-    <p>خيال علمي ورعب</p>
-</article>
-
-<article class="movie-card" data-type="series">
-    <img src="images/queens-gambit.jpg" alt="The Queen's Gambit">
-    <h2>The Queen's Gambit</h2>
-    <p>دراما وتشويق</p>
-</article>
-
-<article class="movie-card" data-type="series">
-    <img src="images/squid-game.jpg" alt="Squid Game">
-    <h2>Squid Game</h2>
-    <p>إثارة وغموض</p>
-</article>
+            <p>جاري تحميل الأفلام والمسلسلات...</p>
         </div>
 
         <div class="page-navigation">
-
-    <a href="page1.html" class="btn">❮ السابق</a>
-
-    <a href="contact.html" class="btn">التالي ❯</a>
-
-</div>
+            <a href="page1.html" class="btn">❮ السابق</a>
+            <a href="contact.html" class="btn">التالي ❯</a>
+        </div>
 
     </main>
 
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="browse.js"></script>
+    <script src="language.js"></script>
+
 </body>
 </html>
